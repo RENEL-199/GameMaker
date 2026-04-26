@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"shoot_at_nearest_enemy",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"shoot_at_nearest_enemy",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
