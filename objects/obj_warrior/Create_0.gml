@@ -1,30 +1,38 @@
 var char = global.selected_character;
 
+// Core stats
 hp = char.hp;
 max_hp = char.max_hp;
-// movement
-movement_speed = 1.5;
+movement_speed = char.speed;
 
-// direction
+// Level system
+level = 1;
+xp = 0;
+xp_to_next = 10;
+
+// Skills (use the shared skill system)
+skills = [];
+
+if (char.starting_skill != undefined) {
+    array_push(skills, scr_skill_data(char.starting_skill));
+}
+
+// Passive container
+passives = [];
+
+// Direction
 facing = "down";
 
-// cooldowns
-mgcorb_cooldown = 80;
-mgcorb_timer = 0;
-
-red_cooldown = 20;
-red_timer = 0;
-
-// damage control
+// Damage control
 damage_cooldown = 0;
 
-// tilemap
+// Tilemap
 tilemap = layer_tilemap_get_id("Tiles_1");
 
-// animation system
+// Animation system
 animation_manager = new AnimationManager(self);
 
-// idle
+// Idle
 animation_manager.add_animation("idle_down", new Animation(9,12,.08));
 animation_manager.add_animation("idle_rightdown", new Animation(13,16,.08));
 animation_manager.add_animation("idle_right", new Animation(16,20,.08));
@@ -34,7 +42,7 @@ animation_manager.add_animation("idle_upleft", new Animation(29,32,.08));
 animation_manager.add_animation("idle_left", new Animation(33,36,.08));
 animation_manager.add_animation("idle_leftdown", new Animation(37,40,.08));
 
-// walking
+// Walking
 animation_manager.add_animation("walk_down", new Animation(41,44,.08));
 animation_manager.add_animation("walk_rightdown", new Animation(45,48,.08));
 animation_manager.add_animation("walk_right", new Animation(49,52,.08));
@@ -44,7 +52,7 @@ animation_manager.add_animation("walk_upleft", new Animation(61,64,.08));
 animation_manager.add_animation("walk_left", new Animation(65,68,.08));
 animation_manager.add_animation("walk_leftdown", new Animation(69,72,.08));
 
-// interact
+// Interact
 animation_manager.add_animation("interact_down", new Animation(121,124,.08));
 animation_manager.add_animation("interact_rightdown", new Animation(125,128,.08));
 animation_manager.add_animation("interact_right", new Animation(129,132,.08));

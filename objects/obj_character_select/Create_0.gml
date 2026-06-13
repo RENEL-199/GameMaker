@@ -1,10 +1,12 @@
 selected_index = 0;
+hover_offset = 0;
+hover_dir = 1;
 
 characters = [
     {
         name: "Airbender",
         sprite: spr_airbender,
-        max_hp: 100,
+        max_hp: 120,
         hp: 120,
         speed: 2,
         attack: 5,
@@ -18,7 +20,7 @@ characters = [
         name: "Mage",
         sprite: character_strip,
         max_hp: 100,
-        hp: 70,
+        hp: 100,
         speed: 3,
         attack: 7,
 
